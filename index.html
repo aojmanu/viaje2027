@@ -428,6 +428,7 @@ const CIVITATIS=[
 /* ---------- STATE ---------- */
 let ov={};      // overrides de reservas
 let dov={};     // overrides de agenda (días)
+let tomy={};    // hoja de Tomy (fechas, tickets, notas, plan) — compartida vía la nube
 let db=null, dbReady=false;
 let filterCat="todas";
 let filterStat="todas";
@@ -466,13 +467,38 @@ function renderPaseos(){
   $("#view-paseos").innerHTML=h;
 }
 function renderTomy(){
-  let h=`<h2 class="sec">Tomy y amigos</h2><p class="sub">Recorrido de Tomás, por separado del grupo. Se va actualizando desde TripIt a medida que cargan cosas.</p>`;
-  h+=`<div class="cityblock" style="border-radius:12px">`;
+  const t=tomy||{};
+  let h=`<h2 class="sec">Tomy y amigos</h2><p class="sub">El recorrido de Tomás y su espacio para planear. Se sincroniza con la app en todos los teléfonos.</p>`;
+  h+=`<div class="cityblock" style="border-radius:12px;margin-bottom:18px">`;
   TOMY.forEach(e=>{
     h+=`<div class="day"><div class="dhead"><span class="dday" style="background:var(--uk)">${esc(e.date)}</span><span class="dtitle">${esc(e.ico)} ${esc(e.city)}</span></div><div class="stopnote" style="margin:2px 0 0 2px">${esc(e.txt)}</div></div>`;
   });
-  h+=`</div><p class="sub" style="margin-top:12px">¿Querés editar o sumar paradas de Tomás? Decímelo y lo agrego.</p>`;
+  h+=`</div>`;
+  h+=`<div class="panel"><h3>Día a día de Tomy</h3><div class="field full"><label>Lo completa Ariel con el asistente</label><textarea data-tomy="plan" placeholder="Acá va el plan día por día de Tomy (lo pega Ariel con lo que arma el asistente)…" style="min-height:90px">${esc(t.plan||"")}</textarea></div></div>`;
+  h+=`<div class="panel"><h3>Datos de Tomy</h3>`;
+  h+=`<div class="field full"><label>Mis fechas (ciudades y días)</label><textarea data-tomy="fechas" placeholder="Ej.: Londres 21–26 ene, Manchester 26–28, Ámsterdam 28–30, París 30 ene–4 feb, Madrid 6–9 feb…">${esc(t.fechas||"")}</textarea></div>`;
+  h+=`<div class="field full"><label>Mis tickets / entradas</label><div id="tomy-tk" style="display:flex;flex-direction:column;gap:7px;margin-bottom:8px"></div><div style="display:flex;gap:7px"><input id="tomy-tkin" placeholder="Ej.: London Eye 27/1…" maxlength="200"><button class="editbtn" id="tomy-tkadd" type="button">Agregar</button></div></div>`;
+  h+=`<div class="field full"><label>Lo que quiero hacer / dudas de agenda</label><textarea data-tomy="notes" placeholder="Qué querés hacer, qué te preocupa, qué consultar…">${esc(t.notes||"")}</textarea></div>`;
+  h+=`<p class="sub" style="margin:4px 0 0">Se guarda y sincroniza solo. Cuando cargues tus datos, avisale a Ariel para que el asistente te arme el día a día acá arriba.</p>`;
+  h+=`</div>`;
   $("#view-tomy").innerHTML=h;
+  const add=$("#tomy-tkadd"); if(add)add.onclick=()=>{const i=$("#tomy-tkin");if(!i)return;const v=i.value.trim();if(!v)return;const arr=(Array.isArray(tomy.tickets)?tomy.tickets:[]).slice();arr.push(v);i.value="";setTomy("tickets",arr);i.focus();};
+  const inp=$("#tomy-tkin"); if(inp)inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(add)add.onclick();}});
+  renderTomyTK();
+}
+function renderTomyTK(){
+  const el=$("#tomy-tk"); if(!el)return;
+  const tk=Array.isArray(tomy.tickets)?tomy.tickets:[];
+  if(!tk.length){el.innerHTML=`<div class="muted" style="font-size:13px">Sin tickets todavía.</div>`;return;}
+  el.innerHTML="";
+  tk.forEach((w,i)=>{
+    const row=document.createElement("div");
+    row.style.cssText="display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px";
+    const span=document.createElement("span"); span.style.cssText="flex:1;min-width:0;font-size:14px;word-break:break-word"; span.textContent=w;
+    const b=document.createElement("button"); b.type="button"; b.textContent="✕"; b.style.cssText="border:1px solid var(--line);background:var(--surface);color:#c9522a;width:26px;height:26px;border-radius:7px;cursor:pointer;flex-shrink:0;font-size:13px;line-height:1";
+    b.onclick=()=>{const arr=(Array.isArray(tomy.tickets)?tomy.tickets:[]).slice();arr.splice(i,1);setTomy("tickets",arr);};
+    row.appendChild(span); row.appendChild(b); el.appendChild(row);
+  });
 }
 
 function updateProgress(){
@@ -592,16 +618,18 @@ function renderGastos(){
 }
 
 /* ---------- PERSIST (almacenamiento local del teléfono · offline) ---------- */
-const LS_ITEMS="viaje2027_items", LS_DAYS="viaje2027_days";
-function saveLS(){try{localStorage.setItem(LS_ITEMS,JSON.stringify(ov));localStorage.setItem(LS_DAYS,JSON.stringify(dov));$("#sync").classList.add("on");}catch(e){$("#sync").classList.remove("on");}}
-function loadLS(){try{ov=JSON.parse(localStorage.getItem(LS_ITEMS)||"{}")||{};}catch(e){ov={};}try{dov=JSON.parse(localStorage.getItem(LS_DAYS)||"{}")||{};}catch(e){dov={};}}
-function persistItem(id){saveLS();if(window.__sync){if(ov[id]===undefined)window.__sync.full(ov,dov);else window.__sync.item(id,ov[id]);}}
+const LS_ITEMS="viaje2027_items", LS_DAYS="viaje2027_days", LS_TOMY="viaje2027_tomy";
+function saveLS(){try{localStorage.setItem(LS_ITEMS,JSON.stringify(ov));localStorage.setItem(LS_DAYS,JSON.stringify(dov));localStorage.setItem(LS_TOMY,JSON.stringify(tomy));$("#sync").classList.add("on");}catch(e){$("#sync").classList.remove("on");}}
+function loadLS(){try{ov=JSON.parse(localStorage.getItem(LS_ITEMS)||"{}")||{};}catch(e){ov={};}try{dov=JSON.parse(localStorage.getItem(LS_DAYS)||"{}")||{};}catch(e){dov={};}try{tomy=JSON.parse(localStorage.getItem(LS_TOMY)||"{}")||{};}catch(e){tomy={};}}
+function persistItem(id){saveLS();if(window.__sync){if(ov[id]===undefined)window.__sync.full(ov,dov,tomy);else window.__sync.item(id,ov[id]);}}
 function persistDay(id){saveLS();if(window.__sync)window.__sync.day(id,dov[id]);}
+function persistTomy(){saveLS();if(window.__sync&&window.__sync.tomy)window.__sync.tomy(tomy);}
+function setTomy(k,val){tomy=Object.assign({},tomy,{[k]:val});persistTomy();if(k==="tickets")renderTomyTK();}
 function setItem(id,k,val){const cur=Object.assign({},ov[id]||{});cur[k]=val;ov[id]=cur;persistItem(id);}
 function saveDay(id,patch){dov[id]=Object.assign({},dov[id]||{},patch);persistDay(id);}
 /* Aplica cambios que llegan desde la nube (otro teléfono). No pisa si estás tipeando. */
-window.__applyRemote=function(items,days){
-  ov=items||{};dov=days||{};saveLS();
+window.__applyRemote=function(items,days,tm){
+  ov=items||{};dov=days||{};if(tm!==undefined)tomy=tm||{};saveLS();
   const ae=document.activeElement;
   const editing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
   if(!editing)render();
@@ -668,6 +696,12 @@ function openAdd(){
   };
 }
 
+/* Guardado en vivo de los campos de texto de la hoja de Tomy. */
+document.addEventListener("input",e=>{
+  const tf=e.target&&e.target.closest&&e.target.closest("[data-tomy]");
+  if(tf)setTomy(tf.getAttribute("data-tomy"),tf.value);
+});
+
 /* ---------- INIT ---------- */
 function init(){
   loadLS();
@@ -717,7 +751,8 @@ if (cfg && cfg.apiKey && cfg.apiKey !== "PEGAR") {
     window.__sync = {
       item(id, val){ if(!ready) return; setDoc(ref, { items: { [id]: val } }, { merge: true }).catch(e=>{console.warn(e);if(dot)dot.classList.remove("on");}); },
       day(id, val){ if(!ready) return; setDoc(ref, { days: { [id]: val } }, { merge: true }).catch(e=>{console.warn(e);if(dot)dot.classList.remove("on");}); },
-      full(items, days){ if(!ready) return; setDoc(ref, { items, days }, { merge: false }).catch(e=>{console.warn(e);if(dot)dot.classList.remove("on");}); }
+      tomy(val){ if(!ready) return; setDoc(ref, { tomy: val }, { merge: true }).catch(e=>{console.warn(e);if(dot)dot.classList.remove("on");}); },
+      full(items, days, tm){ if(!ready) return; const payload={ items, days }; if(tm!==undefined)payload.tomy=tm; setDoc(ref, payload, { merge: false }).catch(e=>{console.warn(e);if(dot)dot.classList.remove("on");}); }
     };
     signInAnonymously(auth).catch(e=>console.warn("auth", e));
     onAuthStateChanged(auth, u => {
@@ -725,7 +760,7 @@ if (cfg && cfg.apiKey && cfg.apiKey !== "PEGAR") {
       ready = true; if(dot) dot.classList.add("on");
       onSnapshot(ref, snap => {
         const d = snap.data() || {};
-        if (window.__applyRemote) window.__applyRemote(d.items || {}, d.days || {});
+        if (window.__applyRemote) window.__applyRemote(d.items || {}, d.days || {}, d.tomy || {});
       }, e => { console.warn("snap", e); if(dot) dot.classList.remove("on"); });
     });
   } catch(e){ console.warn("firebase init", e); }
