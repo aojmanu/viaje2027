@@ -248,7 +248,7 @@ const DEFAULTS=[
  {id:"t1",cat:"trenes",title:"Madrid ⇄ Valencia",date:"16 ene",sort:"2027-01-16",who:"Los 8 (con Waserman)",status:"confirmado",loc:"5RKVN9",amount:535.60,cur:"EUR",pri:"",shared:true,notes:"AVE/AVLO. Ida 08:30 Chamartín→10:24 Valencia · vuelta 21:12→23:18. 8 billetes (4+4 Waserman)."},
  {id:"t2",cat:"trenes",title:"Madrid → Sevilla",date:"21 ene",sort:"2027-01-21",who:"Los 4",status:"confirmado",loc:"COVA3I",amount:null,cur:"EUR",pri:"",notes:"iryo 06136 · Atocha 13:05 → Sevilla-Santa Justa 15:46."},
  {id:"t3",cat:"trenes",title:"Sevilla ⇄ Córdoba",date:"24 ene",sort:"2027-01-24",who:"Los 4",status:"confirmado",loc:"X29FSR / KWOA87",amount:null,cur:"EUR",pri:"",notes:"iryo · ida 09:34→10:15 (X29FSR) · vuelta 19:40→20:34 (KWOA87)."},
- {id:"t4",cat:"trenes",title:"Sevilla ⇄ Granada",date:"22 ene",sort:"2027-01-22",who:"Los 4",status:"confirmado",loc:"Z3FH8U",amount:null,cur:"EUR",pri:"",notes:"vía Córdoba · ida 07:18→10:54 · vuelta 18:05→21:39."},
+ {id:"t4",cat:"trenes",title:"Sevilla ⇄ Granada",date:"22 ene",sort:"2027-01-22",who:"Los 4",status:"confirmado",loc:"Z3FH8U",amount:null,cur:"EUR",pri:"",notes:"vía Córdoba · ida 07:18→10:54 · vuelta 18:10→21:39 (tren 02197 18:10, conexión Córdoba, tren 02190 20:46)."},
  {id:"t5",cat:"trenes",title:"Londres → París (Eurostar)",date:"31 ene",sort:"2027-01-31",who:"Ariel, Lau, Sofi",status:"confirmado",loc:"XKY6KJ",amount:null,cur:"EUR",pri:"",notes:"Eurostar 9018 · St Pancras 10:31 → Paris Nord 13:59."},
  {id:"a1",cat:"auto",title:"Madrid → Toledo → Segovia → Madrid",date:"18 ene",sort:"2027-01-18",who:"Los 4",status:"confirmado",loc:"1208540652",amount:223.46,cur:"EUR",pri:"",shared:true,notes:"Europcar FIAT Ulysse (9 plazas). Plaza de España 8:00→23:30. Incluye 350 km (ruta ~335)."},
  {id:"a2",cat:"auto",title:"Sevilla → Algarve (Lagos) ida y vuelta",date:"25 ene",sort:"2027-01-25",who:"Los 4",status:"confirmado",loc:"30582329AR1",amount:null,cur:"EUR",pri:"",notes:"Avis Renault Austral · Santa Justa 08:00→21:30. Ponta da Piedade, Lagos. (según TripIt)"},
@@ -313,11 +313,11 @@ const PHASES=[
    {id:"sev-21",d:"Jue 21",t:"Madrid → Sevilla",move:"🚆 AVE ~2h30",eat:"Casa Morales o Taberna Álvaro Peregil",tips:["★ Free tour de Civitatis por Sevilla."],stops:[
      {time:"17:00",name:"Catedral y Giralda",note:"sepulcro de Colón, Patio de los Naranjos",move:"🚶 desde el hotel"},
      {time:"18:30",name:"Barrio de Santa Cruz",note:"",move:"🚶 al lado"}]},
-   {id:"sev-22",d:"Vie 22",t:"Granada · Alhambra",move:"🚆 ✓ ida 07:18 · vuelta 18:05 · Z3FH8U (vía Córdoba)",eat:"Parador de Granada o La Mimbre (junto a la Alhambra)",tips:["★ Free tour por el Albaicín.","Alhambra ✓ · Palacios Nazaríes 12:00. Llevar DNI/pasaporte original."],stops:[
+   {id:"sev-22",d:"Vie 22",t:"Granada · Alhambra",move:"🚆 ✓ ida 07:18 · vuelta 18:10 · Z3FH8U (vía Córdoba)",eat:"Parador de Granada o La Mimbre (junto a la Alhambra)",tips:["★ Free tour por el Albaicín.","Alhambra ✓ · Palacios Nazaríes 12:00. Llevar DNI/pasaporte original."],stops:[
      {time:"07:18",name:"Tren a Granada",note:"vía Córdoba · llega 10:54",move:"🚆 Santa Justa → Granada"},
      {time:"12:00",name:"Alhambra y Generalife",note:"Palacios Nazaríes 12:00 (hora exacta)",move:"🚌 C30/C32 o taxi a la Alhambra"},
      {time:"15:00",name:"Albaicín y Mirador de San Nicolás",note:"",move:"🚶 / bus"},
-     {time:"18:05",name:"Vuelta a Sevilla",note:"llega 21:39",move:"🚆"}]},
+     {time:"18:10",name:"Vuelta a Sevilla",note:"llega 21:39 · conexión en Córdoba (sale 20:46)",move:"🚆"}]},
    {id:"sev-23",d:"Sáb 23",t:"Despedir a Tomás · Real Alcázar",move:"🚌 bus EA aeropuerto ↔ centro (€4)",eat:"Las Teresas o Bodega Santa Cruz",tips:["Hoy Tomás vuela a Londres (Vueling VY7505 13:40 · OP35WN).","Real Alcázar: comprar online, franja de tarde temprana (cierra 16:30)."],stops:[
      {time:"~12:00",name:"Llevar a Tomás al aeropuerto",note:"Vueling VY7505 13:40 → Londres",move:"🚌 bus EA o taxi"},
      {time:"15:00",name:"Real Alcázar",note:"✓ confirmado 15:00 · acceso por la Puerta del León",move:"🚶 centro"},
