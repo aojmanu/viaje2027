@@ -241,7 +241,7 @@ const DEFAULTS=[
  {id:"h8",cat:"hoteles",title:"Miami · Courtyard Dolphin Mall (regreso)",date:"9–10 feb · 1 noche",sort:"2027-02-09",who:"Lau, Sofi, Tomás",status:"confirmado",loc:"",pri:"",notes:"Escala al regreso (Ariel ya en Panamá). 11275 NW 12th St. (según TripIt)"},
  {id:"e1",cat:"entradas",title:"ETA Reino Unido (x4)",date:"✓ aprobadas",sort:"2027-01-05",who:"Los 4",status:"confirmado",loc:"",pri:"",notes:"✓ APROBADAS las 4. Atadas al pasaporte, no hay que imprimir nada. Validez ~2 años."},
  {id:"e2",cat:"entradas",title:"Alhambra y Generalife",date:"22 ene",sort:"2027-01-22",who:"Los 4",status:"confirmado",loc:"2158490NBRYF",pri:"",notes:"Palacios Nazaríes 12:00. Llevar DNI/pasaporte original."},
- {id:"e3",cat:"entradas",title:"Torre Eiffel",date:"1 feb",sort:"2027-02-01",who:"Ariel, Lau, Sofi",status:"confirmado",loc:"262010919792",pri:"alta",notes:"1/2 · 18:30 · 2º piso (ascensor) · show de luces 19:00. 3 entradas nominativas. Orden 262010919792 · compra 22/11. NO modificable ni reembolsable. Llegar 15–20 min antes; para bajar del 2º piso usar escaleras."},
+ {id:"e3",cat:"entradas",title:"Torre Eiffel",date:"1 feb",sort:"2027-02-01",who:"Ariel, Lau, Sofi",status:"confirmado",loc:"262010919792",pri:"alta",notes:"1/2 · 18:30 · 2º piso (ascensor) · show de luces 19:00. 3 entradas nominativas. Orden 262010919792 · compra 22/11. NO modificable ni reembolsable. Llegar 15–20 min antes; para bajar del 2º piso usar escaleras. RECORDATORIO: el atardecer el 1/2 es 17:49 (no 16:30) → la entrada de 18:30 cae justo en la hora azul + show de luces 19:00; está bien ubicada y no se puede adelantar (entrada no modificable)."},
  {id:"e4",cat:"entradas",title:"Real Alcázar de Sevilla",date:"23 ene",sort:"2027-01-23",who:"Los 4",status:"confirmado",loc:"25734504",pri:"alta",notes:"✓ 23/1 · 15:00 · acceso por la Puerta del León (entrar 15 min antes y hasta 30 después). Nº de compra 25734504 · compra 23/11. Nominativas: llevar documento."},
  {id:"e5",cat:"entradas",title:"Museo del Prado",date:"17 ene",sort:"2027-01-17",who:"Los 4",status:"pendiente",loc:"",pri:"media",notes:"Entrada con horario."},
  {id:"e6",cat:"entradas",title:"Oceanogràfic · Ciudad de las Artes",date:"16 ene",sort:"2027-01-16",who:"Los 8",status:"pendiente",loc:"",pri:"media",notes:"Tickets online. Valencia."},
@@ -345,7 +345,8 @@ const PHASES=[
   {c:"fr",flag:"🇫🇷",nm:"París",meta:"31 ene – 3 feb (Ariel) · hasta 6 feb (Lau y Sofi) · Citadines",days:[
    {id:"par-31",d:"Dom 31",t:"Londres → París · Montmartre",move:"🚆 Eurostar ~2h20 · XKY6KJ (llega 13:59)",eat:"",tips:["Primera tarde con los 4: Montmartre al atardecer.","★ Free tour de Civitatis por París, en español (si llegan con tiempo después del Eurostar)."],stops:[
      {time:"13:59",name:"Llegada y check-in · Citadines Bastille Marais",note:"Eurostar a Gare du Nord",move:"🚇 / taxi"},
-     {time:"16:00",name:"Montmartre y Sacré-Cœur",note:"Place du Tertre y la mejor vista de París",move:"🚇 Anvers + funicular"},
+     {time:"15:00",name:"Musée d'Orsay",note:"los 4 juntos · última entrada 17:00 (cierra 18:00) · puesto acá para que Ariel lo haga antes de volar el mié 3",move:"🚶 / 🚇"},
+     {time:"17:30",name:"Montmartre y Sacré-Cœur",note:"Place du Tertre y la mejor vista de París · atardecer 17:49",move:"🚇 Anvers + funicular"},
      {time:"19:30",name:"Pigalle / cena por el barrio",note:"",move:"🚶"}]},
    {id:"par-1",d:"Lun 1 feb",t:"Louvre y Torre Eiffel",move:"",eat:"",tips:["Louvre: lunes ABRE (cerrado martes) y cierra 18:00 → ir temprano.","Torre Eiffel 18:30: 19:00 show de luces."],stops:[
      {time:"10:00",name:"Museo del Louvre",note:"✓ confirmado 10:00 · acceso por la Pirámide",move:"🚇 Palais Royal–Musée du Louvre (L1/L7)"},
@@ -359,7 +360,7 @@ const PHASES=[
    {id:"par-3",d:"Mié 3",t:"Ariel → Panamá / Lau y Sofi siguen",move:"✈ CDG 9:25",eat:"",tips:[],stops:[
      {time:"06:30",name:"Ariel: traslado a CDG",note:"UA56 CDG→Newark 9:25 → UA1021 → Panamá 20:02 · A00BUJ ✓",move:"🚆 RER B o taxi al aeropuerto"},
      {time:"10:30",name:"Lau y Sofi: Galerías Lafayette y Ópera",note:"",move:"🚇 Chaussée d'Antin"},
-     {time:"14:00",name:"Musée d'Orsay + Marais + crucero por el Sena",note:"",move:"🚶 / 🚇"}]},
+     {time:"14:00",name:"Marais + crucero por el Sena",note:"Orsay pasó al dom 31 (los 4 juntos)",move:"🚶 / 🚇"}]},
    {id:"par-4",d:"Jue 4 – Vie 5",t:"Lau y Sofi en París",move:"",eat:"",tips:[],stops:[
      {time:"10:30",name:"Marais, compras y cafés",note:"",move:"🚶 / 🚇"},
      {time:"15:00",name:"Lo que haya quedado pendiente",note:"",move:""}]},
