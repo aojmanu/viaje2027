@@ -241,10 +241,13 @@ const DEFAULTS=[
  {id:"v5",cat:"vuelos",title:"París → Madrid",date:"6 feb",sort:"2027-02-06",who:"Lau, Sofi",status:"confirmado",loc:"RW69UQ",amount:null,cur:"EUR",pri:"",notes:"Vueling VY5133 · Orly 14:25 → Madrid 16:30."},
  {id:"v6",cat:"vuelos",title:"Barcelona → Madrid",date:"s/f",sort:"2027-02-07",who:"Tomás",status:"pendiente",loc:"",amount:null,cur:"EUR",pri:"media",notes:"Su paquete. Llegar a Madrid antes del 9/2."},
  {id:"v7",cat:"vuelos",title:"Salida de Tomás a Londres",date:"23 ene",sort:"2027-01-23",who:"Tomás",status:"confirmado",loc:"OP35WN",amount:null,cur:"EUR",pri:"",notes:"Vueling VY7505 · Sevilla 13:40 → Londres (con su paquete)."},
- {id:"v8",cat:"vuelos",title:"Madrid → Miami",date:"9 feb",sort:"2027-02-09",who:"Lau, Sofi, Tomás",status:"confirmado",loc:"8YBD4F",amount:null,cur:"",pri:"",notes:"Lufthansa LH1117 / LH462 vía Frankfurt."},
- {id:"v9",cat:"vuelos",title:"Miami → Panamá",date:"10 feb",sort:"2027-02-10",who:"Lau, Sofi, Tomás",status:"confirmado",loc:"BMPGP3",amount:null,cur:"",pri:"",notes:"Copa CM227. 17:20 → 20:29."},
+ {id:"v8",cat:"vuelos",title:"Madrid → Miami",date:"9 feb",sort:"2027-02-09",who:"Lau, Sofi, Tomás",status:"pendiente",loc:"8YBD4F",amount:null,cur:"",pri:"alta",notes:"⚠️ DEBE CAMBIAR por el viaje a Salvador: Lau, Sofi y Tomás ahora vuelan Madrid→Lisboa→Salvador el 10/2 (TAP, KQVGBG). Reserva original: Lufthansa LH1117 / LH462 vía Frankfurt (8YBD4F)."},
+ {id:"v9",cat:"vuelos",title:"Miami → Panamá",date:"10 feb",sort:"2027-02-10",who:"Lau, Sofi, Tomás",status:"pendiente",loc:"BMPGP3",amount:null,cur:"",pri:"alta",notes:"⚠️ DEBE CAMBIAR por el viaje a Salvador: este tramo del regreso cambia. Reserva original: Copa CM227 · 17:20 → 20:29 (BMPGP3)."},
  {id:"v10",cat:"vuelos",title:"Panamá ⇄ Cancún",date:"11 / 20 feb",sort:"2027-02-11",who:"Los 4",status:"pendiente",loc:"",amount:null,cur:"USD",pri:"baja",notes:"Copa. Cancún se compra más adelante."},
- {id:"v11",cat:"vuelos",title:"Panamá → Buenos Aires",date:"27 feb",sort:"2027-02-27",who:"Los 4",status:"confirmado",loc:"BLH340",amount:null,cur:"",pri:"",notes:"Copa CM219. Regreso a casa."},
+ {id:"v11",cat:"vuelos",title:"Panamá → Buenos Aires",date:"27 feb",sort:"2027-02-27",who:"Los 4",status:"pendiente",loc:"BLH340",amount:null,cur:"",pri:"alta",notes:"⚠️ DEBE CAMBIAR por el viaje a Salvador: el regreso a casa cambia (Lau, Sofi y Tomás vuelven Salvador→Buenos Aires el 22/2 en Aerolíneas). Reserva original: Copa CM219 · Regreso a casa (BLH340)."},
+ {id:"v12",cat:"vuelos",title:"Madrid → Lisboa → Salvador (Brasil)",date:"10 feb",sort:"2027-02-10",who:"Lau, Sofi, Tomás",status:"confirmado",loc:"KQVGBG / 24C4M6",amount:null,cur:"",pri:"",notes:"TAP Air Portugal. MAD→LIS TP1015 14:55 (T2) → 15:20 (T1) · LIS→SSA TP29 17:05 → 22:55. Equipaje 1x23kg c/u. (según TripIt)"},
+ {id:"v13",cat:"vuelos",title:"Salvador → Buenos Aires (AEP)",date:"22 feb",sort:"2027-02-22",who:"Lau, Sofi, Tomás",status:"confirmado",loc:"EBMPKQ / HZVICE",amount:null,cur:"",pri:"",notes:"Aerolíneas Argentinas AR1221 · SSA 01:30 → AEP 06:20. Equipaje 1x23kg c/u. (según TripIt)"},
+ {id:"v14",cat:"vuelos",title:"Panamá ⇄ Salvador (Brasil)",date:"10 / 18 feb",sort:"2027-02-10",who:"Ariel",status:"confirmado",loc:"L2G1YD / A0A31N",amount:null,cur:"",pri:"",notes:"Copa. Ida CM752 10/2 PTY 15:34 → SSA 11/2 00:30 · vuelta CM753 18/2 SSA 01:35 → PTY 06:27. Equipaje 2x23kg. Cambio US$300. (según TripIt)"},
  {id:"t1",cat:"trenes",title:"Madrid ⇄ Valencia",date:"16 ene",sort:"2027-01-16",who:"Los 8 (con Waserman)",status:"confirmado",loc:"5RKVN9",amount:535.60,cur:"EUR",pri:"",shared:true,notes:"AVE/AVLO. Ida 08:30 Chamartín→10:24 Valencia · vuelta 21:12→23:18. 8 billetes (4+4 Waserman)."},
  {id:"t2",cat:"trenes",title:"Madrid → Sevilla",date:"21 ene",sort:"2027-01-21",who:"Los 4",status:"confirmado",loc:"COVA3I",amount:null,cur:"EUR",pri:"",notes:"iryo 06136 · Atocha 13:05 → Sevilla-Santa Justa 15:46."},
  {id:"t3",cat:"trenes",title:"Sevilla ⇄ Córdoba",date:"24 ene",sort:"2027-01-24",who:"Los 4",status:"confirmado",loc:"X29FSR / KWOA87",amount:null,cur:"EUR",pri:"",notes:"iryo · ida 09:34→10:15 (X29FSR) · vuelta 19:40→20:34 (KWOA87)."},
@@ -406,8 +409,8 @@ const TOMY=[
  {date:"30 ene – 4 feb", ico:"🏨", city:"París", txt:"Duplex Sèvres Lecourbe · 29 Rue Lecourbe, 15º"},
  {date:"pendiente", ico:"🎫", city:"Barcelona → Madrid", txt:"Falta emitir (sin fecha todavía)"},
  {date:"6–9 feb", ico:"🏨", city:"Madrid", txt:"Petit Palace (cierre) · se reúne con Lau y Sofi"},
- {date:"9–10 feb", ico:"✈", city:"Madrid → Miami → Panamá", txt:"LH1117 / LH462 · Courtyard Miami · Copa CM227"},
- {date:"27 feb", ico:"✈", city:"Panamá → Buenos Aires", txt:"Copa CM219 · vuelven todos juntos"}
+ {date:"10 feb", ico:"✈", city:"Madrid → Lisboa → Salvador", txt:"TAP TP1015 / TP29 · KQVGBG (antes Madrid→Miami→Panamá LH1117/LH462 + Copa CM227 ⚠️ cambian)"},
+ {date:"22 feb", ico:"✈", city:"Salvador → Buenos Aires", txt:"Aerolíneas AR1221 · EBMPKQ (antes Panamá→BA 27/2 Copa CM219 ⚠️ cambia)"}
 ];
 
 /* ---------- CIVITATIS (free tours "a la gorra" · se refresca con el agente) ---------- */
